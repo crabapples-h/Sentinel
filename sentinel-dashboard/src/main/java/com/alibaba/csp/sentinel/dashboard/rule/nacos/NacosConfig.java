@@ -21,7 +21,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.nacos.api.PropertyKeyConst;
 import com.alibaba.nacos.api.config.ConfigFactory;
 import com.alibaba.nacos.api.config.ConfigService;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -34,22 +34,16 @@ import java.util.Properties;
  */
 @Configuration
 public class NacosConfig {
-    // ----------------------- 读取配置文件中设置的值 start -----------------------
-    @Value("${nacos.config.server-addr:http://127.0.0.1:8848}")
-    private String nacosServerAddr;
-    @Value("${nacos.config.namespace}")
-    private String nacosNamespace;
-    @Value("${nacos.config.username:nacos}")
-    private String nacosUsername;
-    @Value("${nacos.config.password:nacos}")
-    private String nacosPassword;
-    // ----------------------- 读取配置文件中设置的值 end -----------------------
+    // 注入配置信息
+    @Autowired
+    private NacosServerConfig config;
 
     /***************** System Start ******************/
     @Bean
     public Converter<List<AuthorityRuleEntity>, String> authorityRuleEntityEncoder() {
         return JSON::toJSONString;
     }
+
     @Bean
     public Converter<String, List<AuthorityRuleEntity>> authorityRuleEntityDecoder() {
         return s -> JSON.parseArray(s, AuthorityRuleEntity.class);
@@ -62,6 +56,7 @@ public class NacosConfig {
     public Converter<List<DegradeRuleEntity>, String> degradeRuleEntityEncoder() {
         return JSON::toJSONString;
     }
+
     @Bean
     public Converter<String, List<DegradeRuleEntity>> degradeRuleEntityDecoder() {
         return s -> JSON.parseArray(s, DegradeRuleEntity.class);
@@ -74,6 +69,7 @@ public class NacosConfig {
     public Converter<List<SystemRuleEntity>, String> systemRuleEntityEncoder() {
         return JSON::toJSONString;
     }
+
     @Bean
     public Converter<String, List<SystemRuleEntity>> systemRuleEntityDecoder() {
         return s -> JSON.parseArray(s, SystemRuleEntity.class);
@@ -86,6 +82,7 @@ public class NacosConfig {
     public Converter<List<ParamFlowRuleEntity>, String> paramRuleEntityEncoder() {
         return JSON::toJSONString;
     }
+
     @Bean
     public Converter<String, List<ParamFlowRuleEntity>> paramRuleEntityDecoder() {
         return s -> JSON.parseArray(s, ParamFlowRuleEntity.class);
@@ -98,10 +95,12 @@ public class NacosConfig {
     public Converter<List<FlowRuleEntity>, String> flowRuleEntityEncoder() {
         return JSON::toJSONString;
     }
+
     @Bean
     public Converter<String, List<FlowRuleEntity>> flowRuleEntityDecoder() {
         return s -> JSON.parseArray(s, FlowRuleEntity.class);
     }
+
     /***************** Flow End ******************/
 
 
@@ -109,11 +108,10 @@ public class NacosConfig {
     public ConfigService nacosConfigService() throws Exception {
         // 创建Nacos配置服务
         Properties properties = new Properties();
-        properties.setProperty(PropertyKeyConst.SERVER_ADDR, nacosServerAddr);
-        properties.setProperty(PropertyKeyConst.NAMESPACE, nacosNamespace);
-        properties.setProperty(PropertyKeyConst.USERNAME, nacosUsername);
-        properties.setProperty(PropertyKeyConst.PASSWORD, nacosPassword);
-        // return ConfigFactory.createConfigService("localhost");
+        properties.setProperty(PropertyKeyConst.SERVER_ADDR, config.getServerAddr());
+        properties.setProperty(PropertyKeyConst.NAMESPACE, config.getNamespace());
+        properties.setProperty(PropertyKeyConst.USERNAME, config.getUsername());
+        properties.setProperty(PropertyKeyConst.PASSWORD, config.getPassword());
         // 创建Nacos配置服务实例并返回
         return ConfigFactory.createConfigService(properties);
     }

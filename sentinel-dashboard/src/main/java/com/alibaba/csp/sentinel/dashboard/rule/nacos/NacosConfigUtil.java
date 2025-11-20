@@ -21,14 +21,24 @@ package com.alibaba.csp.sentinel.dashboard.rule.nacos;
  */
 public final class NacosConfigUtil {
 
-    public static final String GROUP_ID = "SENTINEL_GROUP";
+    //    public static final String GROUP_ID = "SENTINEL_GROUP";
+    public static final String GROUP_ID = "DEFAULT_GROUP";
     public static final String GLOBAL_DATA_ID_POSTFIX = ".json";
 
-    public static final String FLOW_DATA_ID_PREFIX = "flow-rules-";
-    public static final String PARAM_FLOW_DATA_ID_PREFIX = "param-rules-";
-    public static final String DEGRADE_DATA_ID_PREFIX = "degrade-rules-";
-    public static final String AUTHORITY_DATA_ID_PREFIX = "auth-rules-";
-    public static final String SYSTEM_DATA_ID_PREFIX = "system-rules-";
+    //  流控规则
+    public static final String FLOW_DATA_ID_PREFIX = "flow-";
+    // 热点参数规则
+    public static final String PARAM_FLOW_DATA_ID_PREFIX = "param-";
+    // 熔断规则
+    public static final String DEGRADE_DATA_ID_PREFIX = "degrade-";
+    // 授权规则
+    public static final String AUTHORITY_DATA_ID_PREFIX = "auth-";
+    // 系统规则
+    public static final String SYSTEM_DATA_ID_PREFIX = "system-";
+    // api分组
+    public static final String API_GROUP_DATA_ID_PREFIX = "api-group-";
+    // 网关流控规则
+    public static final String GATEWAY_FLOW_DATA_ID_PREFIX = "gateway-flow-";
 
     public static final String CLUSTER_MAP_DATA_ID_POSTFIX = "-cluster-map";
 
@@ -45,6 +55,18 @@ public final class NacosConfigUtil {
 
     private NacosConfigUtil() {
     }
+
+
+    public static String getApiGroupDataId(String appName) {
+        return String.format("%s%s%s", NacosConfigUtil.API_GROUP_DATA_ID_PREFIX, appName, NacosConfigUtil.GLOBAL_DATA_ID_POSTFIX);
+    }
+
+
+
+    public static String getGatewayFlowDataId(String appName) {
+        return String.format("%s%s%s", NacosConfigUtil.GATEWAY_FLOW_DATA_ID_PREFIX, appName, NacosConfigUtil.GLOBAL_DATA_ID_POSTFIX);
+    }
+
 
     public static String getSystemRuleDataId(String appName) {
         return String.format("%s%s%s", NacosConfigUtil.SYSTEM_DATA_ID_PREFIX, appName, NacosConfigUtil.GLOBAL_DATA_ID_POSTFIX);
