@@ -22,10 +22,14 @@ package com.alibaba.csp.sentinel.dashboard.rule.nacos;
 public final class NacosConfigUtil {
 
     public static final String GROUP_ID = "SENTINEL_GROUP";
+    public static final String GLOBAL_DATA_ID_POSTFIX = ".json";
 
-//    public static final String FLOW_DATA_ID_POSTFIX = "-flow-rules";
     public static final String FLOW_DATA_ID_PREFIX = "flow-rules-";
-    public static final String PARAM_FLOW_DATA_ID_POSTFIX = "-param-rules";
+    public static final String PARAM_FLOW_DATA_ID_PREFIX = "param-rules-";
+    public static final String DEGRADE_DATA_ID_PREFIX = "degrade-rules-";
+    public static final String AUTHORITY_DATA_ID_PREFIX = "auth-rules-";
+    public static final String SYSTEM_DATA_ID_PREFIX = "system-rules-";
+
     public static final String CLUSTER_MAP_DATA_ID_POSTFIX = "-cluster-map";
 
     /**
@@ -39,5 +43,26 @@ public final class NacosConfigUtil {
     public static final String SERVER_FLOW_CONFIG_DATA_ID_POSTFIX = "-cs-flow-config";
     public static final String SERVER_NAMESPACE_SET_DATA_ID_POSTFIX = "-cs-namespace-set";
 
-    private NacosConfigUtil() {}
+    private NacosConfigUtil() {
+    }
+
+    public static String getSystemRuleDataId(String appName) {
+        return String.format("%s%s%s", NacosConfigUtil.SYSTEM_DATA_ID_PREFIX, appName, NacosConfigUtil.GLOBAL_DATA_ID_POSTFIX);
+    }
+
+    public static String getAuthorityRuleDataId(String appName) {
+        return String.format("%s%s%s", NacosConfigUtil.AUTHORITY_DATA_ID_PREFIX, appName, NacosConfigUtil.GLOBAL_DATA_ID_POSTFIX);
+    }
+
+    public static String getDegradeRuleDataId(String appName) {
+        return String.format("%s%s%s", NacosConfigUtil.DEGRADE_DATA_ID_PREFIX, appName, NacosConfigUtil.GLOBAL_DATA_ID_POSTFIX);
+    }
+
+    public static String getParamRuleDataId(String appName) {
+        return String.format("%s%s%s", NacosConfigUtil.PARAM_FLOW_DATA_ID_PREFIX, appName, NacosConfigUtil.GLOBAL_DATA_ID_POSTFIX);
+    }
+
+    public static String getFlowRuleDataId(String appName) {
+        return String.format("%s%s%s", NacosConfigUtil.FLOW_DATA_ID_PREFIX, appName, NacosConfigUtil.GLOBAL_DATA_ID_POSTFIX);
+    }
 }

@@ -23,6 +23,8 @@ import com.alibaba.csp.sentinel.dashboard.client.SentinelApiClient;
 import com.alibaba.csp.sentinel.dashboard.discovery.AppManagement;
 import com.alibaba.csp.sentinel.dashboard.discovery.MachineInfo;
 import com.alibaba.csp.sentinel.dashboard.auth.AuthService.PrivilegeType;
+import com.alibaba.csp.sentinel.dashboard.rule.auth.AuthorityRuleNacosPublisher;
+import com.alibaba.csp.sentinel.dashboard.rule.flow.FlowRuleNacosPublisher;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.util.StringUtil;
 
@@ -59,6 +61,8 @@ public class AuthorityRuleController {
     private RuleRepository<AuthorityRuleEntity, Long> repository;
     @Autowired
     private AppManagement appManagement;
+    @Autowired
+    private AuthorityRuleNacosPublisher publisher;
 
     @GetMapping("/rules")
     @AuthAction(PrivilegeType.READ_RULE)
@@ -192,6 +196,13 @@ public class AuthorityRuleController {
 
     private boolean publishRules(String app, String ip, Integer port) {
         List<AuthorityRuleEntity> rules = repository.findAllByMachine(MachineInfo.of(app, ip, port));
+        try {
+            publisher.publish(app, rules);
+            logger.info("限流规则推送到nacos完成,app=[{}], ip=[{}]", app, ip);
+        } catch (Exception e) {
+            logger.error("限流规则发布失败, app=[{}], ip=[{}]", app, ip, e);
+            throw new RuntimeException(e);
+        }
         return sentinelApiClient.setAuthorityRuleOfMachine(app, ip, port, rules);
     }
 }
