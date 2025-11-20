@@ -28,8 +28,7 @@ import com.alibaba.csp.sentinel.dashboard.discovery.AppManagement;
 import com.alibaba.csp.sentinel.dashboard.discovery.MachineInfo;
 import com.alibaba.csp.sentinel.dashboard.auth.AuthService;
 import com.alibaba.csp.sentinel.dashboard.auth.AuthService.PrivilegeType;
-import com.alibaba.csp.sentinel.dashboard.rule.auth.AuthorityRuleNacosPublisher;
-import com.alibaba.csp.sentinel.dashboard.rule.param.ParamRuleNacosPublisher;
+import com.alibaba.csp.sentinel.dashboard.rule.publisher.ParamRuleNacosPublisher;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.util.StringUtil;
 import com.alibaba.csp.sentinel.dashboard.datasource.entity.SentinelVersion;
@@ -69,13 +68,14 @@ public class ParamFlowRuleController {
     private RuleRepository<ParamFlowRuleEntity, Long> repository;
     @Autowired
     private ParamRuleNacosPublisher publisher;
+
     private boolean checkIfSupported(String app, String ip, int port) {
         try {
             return Optional.ofNullable(appManagement.getDetailApp(app))
-                .flatMap(e -> e.getMachine(ip, port))
-                .flatMap(m -> VersionUtils.parseVersion(m.getVersion())
-                    .map(v -> v.greaterOrEqual(version020)))
-                .orElse(true);
+                    .flatMap(e -> e.getMachine(ip, port))
+                    .flatMap(m -> VersionUtils.parseVersion(m.getVersion())
+                            .map(v -> v.greaterOrEqual(version020)))
+                    .orElse(true);
             // If error occurred or cannot retrieve machine info, return true.
         } catch (Exception ex) {
             return true;
@@ -104,9 +104,9 @@ public class ParamFlowRuleController {
         }
         try {
             return sentinelApiClient.fetchParamFlowRulesOfMachine(app, ip, port)
-                .thenApply(repository::saveAll)
-                .thenApply(Result::ofSuccess)
-                .get();
+                    .thenApply(repository::saveAll)
+                    .thenApply(Result::ofSuccess)
+                    .get();
         } catch (ExecutionException ex) {
             logger.error("Error when querying parameter flow rules", ex.getCause());
             if (isNotSupported(ex.getCause())) {
@@ -265,9 +265,9 @@ public class ParamFlowRuleController {
         List<ParamFlowRuleEntity> rules = repository.findAllByMachine(MachineInfo.of(app, ip, port));
         try {
             publisher.publish(app, rules);
-            logger.info("限流规则推送到nacos完成,app=[{}], ip=[{}]", app, ip);
+            logger.info("[{}]规则推送到nacos完成,app=[{}], ip=[{}]", "热点参数", app, ip);
         } catch (Exception e) {
-            logger.error("限流规则发布失败, app=[{}], ip=[{}]", app, ip, e);
+            logger.error("[{}]限流规则发布失败, app=[{}], ip=[{}]", "热点参数", app, ip, e);
             throw new RuntimeException(e);
         }
         return sentinelApiClient.setParamFlowRuleOfMachine(app, ip, port, rules);
@@ -275,7 +275,7 @@ public class ParamFlowRuleController {
 
     private <R> Result<R> unsupportedVersion() {
         return Result.ofFail(4041,
-            "Sentinel client not supported for parameter flow control (unsupported version or dependency absent)");
+                "Sentinel client not supported for parameter flow control (unsupported version or dependency absent)");
     }
 
     private final SentinelVersion version020 = new SentinelVersion().setMinorVersion(2);

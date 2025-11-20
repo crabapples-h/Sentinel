@@ -24,8 +24,7 @@ import com.alibaba.csp.sentinel.dashboard.discovery.AppManagement;
 import com.alibaba.csp.sentinel.dashboard.discovery.MachineInfo;
 import com.alibaba.csp.sentinel.dashboard.auth.AuthService.PrivilegeType;
 import com.alibaba.csp.sentinel.dashboard.repository.rule.RuleRepository;
-import com.alibaba.csp.sentinel.dashboard.rule.auth.AuthorityRuleNacosPublisher;
-import com.alibaba.csp.sentinel.dashboard.rule.degrade.DegradeRuleNacosPublisher;
+import com.alibaba.csp.sentinel.dashboard.rule.publisher.DegradeRuleNacosPublisher;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.slots.block.degrade.circuitbreaker.CircuitBreakerStrategy;
 import com.alibaba.csp.sentinel.util.StringUtil;
@@ -65,6 +64,7 @@ public class DegradeController {
     private AppManagement appManagement;
     @Autowired
     private DegradeRuleNacosPublisher publisher;
+
     @GetMapping("/rules.json")
     @AuthAction(PrivilegeType.READ_RULE)
     public Result<List<DegradeRuleEntity>> apiQueryMachineRules(String app, String ip, Integer port) {
@@ -115,7 +115,7 @@ public class DegradeController {
     @PutMapping("/rule/{id}")
     @AuthAction(PrivilegeType.WRITE_RULE)
     public Result<DegradeRuleEntity> apiUpdateRule(@PathVariable("id") Long id,
-                                                     @RequestBody DegradeRuleEntity entity) {
+                                                   @RequestBody DegradeRuleEntity entity) {
         if (id == null || id <= 0) {
             return Result.ofFail(-1, "id can't be null or negative");
         }
@@ -174,9 +174,9 @@ public class DegradeController {
         List<DegradeRuleEntity> rules = repository.findAllByMachine(MachineInfo.of(app, ip, port));
         try {
             publisher.publish(app, rules);
-            logger.info("限流规则推送到nacos完成,app=[{}], ip=[{}]", app, ip);
+            logger.info("[{}]规则推送到nacos完成,app=[{}], ip=[{}]", "熔断", app, ip);
         } catch (Exception e) {
-            logger.error("限流规则发布失败, app=[{}], ip=[{}]", app, ip, e);
+            logger.error("[{}]规则发布失败, app=[{}], ip=[{}]", "熔断", app, ip, e);
             throw new RuntimeException(e);
         }
         return sentinelApiClient.setDegradeRuleOfMachine(app, ip, port, rules);
@@ -214,10 +214,10 @@ public class DegradeController {
             return Result.ofFail(-1, "circuit breaker strategy cannot be null");
         }
         if (strategy < CircuitBreakerStrategy.SLOW_REQUEST_RATIO.getType()
-            || strategy > RuleConstant.DEGRADE_GRADE_EXCEPTION_COUNT) {
+                || strategy > RuleConstant.DEGRADE_GRADE_EXCEPTION_COUNT) {
             return Result.ofFail(-1, "Invalid circuit breaker strategy: " + strategy);
         }
-        if (entity.getMinRequestAmount()  == null || entity.getMinRequestAmount() <= 0) {
+        if (entity.getMinRequestAmount() == null || entity.getMinRequestAmount() <= 0) {
             return Result.ofFail(-1, "Invalid minRequestAmount");
         }
         if (entity.getStatIntervalMs() == null || entity.getStatIntervalMs() <= 0) {

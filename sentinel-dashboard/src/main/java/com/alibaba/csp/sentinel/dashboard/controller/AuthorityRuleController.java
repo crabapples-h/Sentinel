@@ -23,8 +23,7 @@ import com.alibaba.csp.sentinel.dashboard.client.SentinelApiClient;
 import com.alibaba.csp.sentinel.dashboard.discovery.AppManagement;
 import com.alibaba.csp.sentinel.dashboard.discovery.MachineInfo;
 import com.alibaba.csp.sentinel.dashboard.auth.AuthService.PrivilegeType;
-import com.alibaba.csp.sentinel.dashboard.rule.auth.AuthorityRuleNacosPublisher;
-import com.alibaba.csp.sentinel.dashboard.rule.flow.FlowRuleNacosPublisher;
+import com.alibaba.csp.sentinel.dashboard.rule.publisher.AuthorityRuleNacosPublisher;
 import com.alibaba.csp.sentinel.slots.block.RuleConstant;
 import com.alibaba.csp.sentinel.util.StringUtil;
 
@@ -198,9 +197,9 @@ public class AuthorityRuleController {
         List<AuthorityRuleEntity> rules = repository.findAllByMachine(MachineInfo.of(app, ip, port));
         try {
             publisher.publish(app, rules);
-            logger.info("限流规则推送到nacos完成,app=[{}], ip=[{}]", app, ip);
+            logger.info("[{}]规则推送到nacos完成,app=[{}], ip=[{}]","授权", app, ip);
         } catch (Exception e) {
-            logger.error("限流规则发布失败, app=[{}], ip=[{}]", app, ip, e);
+            logger.error("[{}]规则发布失败, app=[{}], ip=[{}]", "授权",app, ip, e);
             throw new RuntimeException(e);
         }
         return sentinelApiClient.setAuthorityRuleOfMachine(app, ip, port, rules);

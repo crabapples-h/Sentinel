@@ -15,6 +15,8 @@
  */
 package com.alibaba.csp.sentinel.dashboard.rule.nacos;
 
+import com.alibaba.csp.sentinel.dashboard.datasource.entity.gateway.ApiDefinitionEntity;
+import com.alibaba.csp.sentinel.dashboard.datasource.entity.gateway.GatewayFlowRuleEntity;
 import com.alibaba.csp.sentinel.dashboard.datasource.entity.rule.*;
 import com.alibaba.csp.sentinel.datasource.Converter;
 import com.alibaba.fastjson.JSON;
@@ -37,72 +39,6 @@ public class NacosConfig {
     // 注入配置信息
     @Autowired
     private NacosServerConfig config;
-
-    /***************** System Start ******************/
-    @Bean
-    public Converter<List<AuthorityRuleEntity>, String> authorityRuleEntityEncoder() {
-        return JSON::toJSONString;
-    }
-
-    @Bean
-    public Converter<String, List<AuthorityRuleEntity>> authorityRuleEntityDecoder() {
-        return s -> JSON.parseArray(s, AuthorityRuleEntity.class);
-    }
-    /***************** System End ******************/
-
-
-    /***************** System Start ******************/
-    @Bean
-    public Converter<List<DegradeRuleEntity>, String> degradeRuleEntityEncoder() {
-        return JSON::toJSONString;
-    }
-
-    @Bean
-    public Converter<String, List<DegradeRuleEntity>> degradeRuleEntityDecoder() {
-        return s -> JSON.parseArray(s, DegradeRuleEntity.class);
-    }
-    /***************** System End ******************/
-
-
-    /***************** System Start ******************/
-    @Bean
-    public Converter<List<SystemRuleEntity>, String> systemRuleEntityEncoder() {
-        return JSON::toJSONString;
-    }
-
-    @Bean
-    public Converter<String, List<SystemRuleEntity>> systemRuleEntityDecoder() {
-        return s -> JSON.parseArray(s, SystemRuleEntity.class);
-    }
-    /***************** System End ******************/
-
-
-    /***************** Param Start ******************/
-    @Bean
-    public Converter<List<ParamFlowRuleEntity>, String> paramRuleEntityEncoder() {
-        return JSON::toJSONString;
-    }
-
-    @Bean
-    public Converter<String, List<ParamFlowRuleEntity>> paramRuleEntityDecoder() {
-        return s -> JSON.parseArray(s, ParamFlowRuleEntity.class);
-    }
-    /***************** Param End ******************/
-
-
-    /***************** Flow Start ******************/
-    @Bean
-    public Converter<List<FlowRuleEntity>, String> flowRuleEntityEncoder() {
-        return JSON::toJSONString;
-    }
-
-    @Bean
-    public Converter<String, List<FlowRuleEntity>> flowRuleEntityDecoder() {
-        return s -> JSON.parseArray(s, FlowRuleEntity.class);
-    }
-
-    /***************** Flow End ******************/
-
 
     @Bean
     public ConfigService nacosConfigService() throws Exception {

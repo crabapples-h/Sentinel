@@ -13,40 +13,39 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.alibaba.csp.sentinel.dashboard.rule.system;
+package com.alibaba.csp.sentinel.dashboard.rule.publisher;
 
-import com.alibaba.csp.sentinel.dashboard.datasource.entity.rule.SystemRuleEntity;
+import com.alibaba.csp.sentinel.dashboard.datasource.entity.gateway.GatewayFlowRuleEntity;
 import com.alibaba.csp.sentinel.dashboard.rule.DynamicRulePublisher;
 import com.alibaba.csp.sentinel.dashboard.rule.nacos.NacosConfigUtil;
 import com.alibaba.csp.sentinel.datasource.Converter;
 import com.alibaba.csp.sentinel.util.AssertUtil;
 import com.alibaba.nacos.api.config.ConfigService;
 import com.alibaba.nacos.api.config.ConfigType;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-/**
- * @author Eric Zhao
- * @since 1.4.0
- */
-@Component("systemRuleNacosPublisher")
-public class SystemRuleNacosPublisher implements DynamicRulePublisher<List<SystemRuleEntity>> {
+@Component
+public class GatewayRuleNacosPublisher implements DynamicRulePublisher<List<GatewayFlowRuleEntity>> {
+    private static final Logger logger = LoggerFactory.getLogger(GatewayRuleNacosPublisher.class);
 
     @Autowired
     private ConfigService configService;
     @Autowired
-    private Converter<List<SystemRuleEntity>, String> converter;
+    private Converter<List<GatewayFlowRuleEntity>, String> converter;
 
     @Override
-    public void publish(String app, List<SystemRuleEntity> rules) throws Exception {
+    public void publish(String app, List<GatewayFlowRuleEntity> rules) throws Exception {
         AssertUtil.notEmpty(app, "app name cannot be empty");
         if (rules == null) {
             return;
         }
-        String dataId = NacosConfigUtil.getSystemRuleDataId(app);
-        // 发布配置到nacos
-        configService.publishConfig(dataId, NacosConfigUtil.GROUP_ID, converter.convert(rules), ConfigType.JSON.getType());
+        String dataId = NacosConfigUtil.getGatewayFlowDataId(app);
+        boolean status = configService.publishConfig(dataId, NacosConfigUtil.GROUP_ID, converter.convert(rules), ConfigType.JSON.getType());
+        logger.info("配置文件:[{}],推送结果:[{}]", dataId, status);
     }
 }
