@@ -13,7 +13,7 @@ import java.util.List;
 @Component
 public class Converters {
 
-    /***************** API Start ******************/
+    // 网关API定义规则
     @Bean
     public Converter<List<ApiDefinitionEntity>, String> apiRuleEntityEncoder() {
         return JSON::toJSONString;
@@ -23,9 +23,8 @@ public class Converters {
     public Converter<String, List<ApiDefinitionEntity>> apiEntityDecoder() {
         return s -> JSON.parseArray(s, ApiDefinitionEntity.class);
     }
-    /***************** API End ******************/
 
-    /***************** Gateway Start ******************/
+    // 网关流控规则
     @Bean
     public Converter<List<GatewayFlowRuleEntity>, String> gatewayRuleEntityEncoder() {
         return JSON::toJSONString;
@@ -35,9 +34,8 @@ public class Converters {
     public Converter<String, List<GatewayFlowRuleEntity>> gatewayRuleEntityDecoder() {
         return s -> JSON.parseArray(s, GatewayFlowRuleEntity.class);
     }
-    /***************** Gateway End ******************/
 
-    /***************** System Start ******************/
+    // 授权规则
     @Bean
     public Converter<List<AuthorityRuleEntity>, String> authorityRuleEntityEncoder() {
         return JSON::toJSONString;
@@ -47,10 +45,8 @@ public class Converters {
     public Converter<String, List<AuthorityRuleEntity>> authorityRuleEntityDecoder() {
         return s -> JSON.parseArray(s, AuthorityRuleEntity.class);
     }
-    /***************** System End ******************/
 
-
-    /***************** System Start ******************/
+    // 熔断规则
     @Bean
     public Converter<List<DegradeRuleEntity>, String> degradeRuleEntityEncoder() {
         return JSON::toJSONString;
@@ -60,10 +56,8 @@ public class Converters {
     public Converter<String, List<DegradeRuleEntity>> degradeRuleEntityDecoder() {
         return s -> JSON.parseArray(s, DegradeRuleEntity.class);
     }
-    /***************** System End ******************/
 
-
-    /***************** System Start ******************/
+    // 系统规则
     @Bean
     public Converter<List<SystemRuleEntity>, String> systemRuleEntityEncoder() {
         return JSON::toJSONString;
@@ -73,10 +67,8 @@ public class Converters {
     public Converter<String, List<SystemRuleEntity>> systemRuleEntityDecoder() {
         return s -> JSON.parseArray(s, SystemRuleEntity.class);
     }
-    /***************** System End ******************/
 
-
-    /***************** Param Start ******************/
+    // 热点参数规则
     @Bean
     public Converter<List<ParamFlowRuleEntity>, String> paramRuleEntityEncoder() {
         return JSON::toJSONString;
@@ -86,10 +78,8 @@ public class Converters {
     public Converter<String, List<ParamFlowRuleEntity>> paramRuleEntityDecoder() {
         return s -> JSON.parseArray(s, ParamFlowRuleEntity.class);
     }
-    /***************** Param End ******************/
 
-
-    /***************** Flow Start ******************/
+    // 流控规则
     @Bean
     public Converter<List<FlowRuleEntity>, String> flowRuleEntityEncoder() {
         return JSON::toJSONString;
@@ -99,7 +89,4 @@ public class Converters {
     public Converter<String, List<FlowRuleEntity>> flowRuleEntityDecoder() {
         return s -> JSON.parseArray(s, FlowRuleEntity.class);
     }
-
-    /***************** Flow End ******************/
-
 }
