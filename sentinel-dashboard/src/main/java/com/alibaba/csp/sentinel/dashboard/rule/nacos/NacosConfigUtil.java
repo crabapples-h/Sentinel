@@ -61,32 +61,32 @@ public final class NacosConfigUtil {
 
 
     public static String getApiDefinitionDataId(String appName) {
-        return String.format("%s-%s%s", API_DEFINITION_DATA_ID_POSTFIX, appName, GLOBAL_DATA_ID_POSTFIX);
+        return String.format("%s%s%s", appName, API_DEFINITION_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
     }
 
 
     public static String getGatewayFlowDataId(String appName) {
-        return String.format("%s-%s%s", GATEWAY_FLOW_DATA_ID_POSTFIX, appName, GLOBAL_DATA_ID_POSTFIX);
+        return String.format("%s%s%s", appName, GATEWAY_FLOW_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
     }
 
 
     public static String getSystemRuleDataId(String appName) {
-        return String.format("%s-%s%s", appName, SYSTEM_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
+        return String.format("%s%s%s", appName, SYSTEM_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
     }
 
     public static String getAuthorityRuleDataId(String appName) {
-        return String.format("%s-%s%s", appName, AUTHORITY_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
+        return String.format("%s%s%s", appName, AUTHORITY_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
     }
 
     public static String getDegradeRuleDataId(String appName) {
-        return String.format("%s-%s%s", appName, DEGRADE_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
+        return String.format("%s%s%s", appName, DEGRADE_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
     }
 
     public static String getParamRuleDataId(String appName) {
-        return String.format("%s-%s%s", appName, PARAM_FLOW_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
+        return String.format("%s%s%s", appName, PARAM_FLOW_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
     }
 
     public static String getFlowRuleDataId(String appName) {
-        return String.format("%s-%s%s", appName, FLOW_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
+        return String.format("%s%s%s", appName, FLOW_DATA_ID_POSTFIX, GLOBAL_DATA_ID_POSTFIX);
     }
 }
