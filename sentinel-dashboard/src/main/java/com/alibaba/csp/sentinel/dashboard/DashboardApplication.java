@@ -15,8 +15,11 @@
  */
 package com.alibaba.csp.sentinel.dashboard;
 
+import com.alibaba.csp.sentinel.dashboard.controller.AuthorityRuleController;
 import com.alibaba.csp.sentinel.init.InitExecutor;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -27,10 +30,13 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  */
 @SpringBootApplication
 public class DashboardApplication {
+    private final static Logger logger = LoggerFactory.getLogger(DashboardApplication.class);
 
     public static void main(String[] args) {
         triggerSentinelInit();
         SpringApplication.run(DashboardApplication.class, args);
+        logger.info("Sentinel dashboard start success..........");
+        logger.info("Sentinel dashboard 启动完成..........");
     }
 
     private static void triggerSentinelInit() {
