@@ -4,6 +4,8 @@ import com.alibaba.fastjson.JSONObject;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+import javax.annotation.PostConstruct;
+
 @Configuration
 @ConfigurationProperties(prefix = "nacos.config")
 public class NacosServerConfig {
@@ -11,6 +13,12 @@ public class NacosServerConfig {
     private String namespace;
     private String username;
     private String password;
+    private String groupId;
+
+    @PostConstruct
+    public void doInit() {
+        NacosConfigUtil.GROUP_ID = groupId;
+    }
 
     public String getServerAddr() {
         return serverAddr;
@@ -42,6 +50,14 @@ public class NacosServerConfig {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
     }
 
     @Override

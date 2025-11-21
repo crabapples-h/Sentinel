@@ -15,6 +15,8 @@
  */
 package com.alibaba.csp.sentinel.dashboard.rule.nacos;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 /**
  * @author Ms.He
  * 2025-11-21 07:37
@@ -23,8 +25,7 @@ package com.alibaba.csp.sentinel.dashboard.rule.nacos;
  * pc-name mshe
  */
 public final class NacosConfigUtil {
-
-    public static final String GROUP_ID = "DEFAULT_GROUP";
+    public static String GROUP_ID = "DEFAULT_GROUP";
     public static final String GLOBAL_DATA_ID_POSTFIX = ".json";
 
     //  流控规则
